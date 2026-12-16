@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Tuning Garage – Werkstatt-Simulation mit Tycoon-Elementen. Ein Spiel von Fast-Shift_J Studios." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Tuning Garage · Fast-Shift_J Studios</title>
+    <style>
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0c0e; color: #a1a1aa; font: 500 14px -apple-system, system-ui, sans-serif; z-index: 100; transition: opacity .5s; }
+      #boot b { display: block; color: #f2f2f4; font-size: 28px; letter-spacing: -0.03em; margin-bottom: 6px; text-align: center; }
+      #boot b span { color: #ff7a1a; }
+      #boot i { display: block; width: 160px; height: 3px; border-radius: 2px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #ff7a1a, transparent); background-size: 200% 100%; animation: sweep 1.2s linear infinite; }
+      @keyframes sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="ui"></div>
+    <div id="boot"><div><b>Tuning <span>Garage</span></b>Werkstatt wird aufgeschlossen …<i></i></div></div>
+    <noscript>Tuning Garage benötigt JavaScript und WebGL.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
