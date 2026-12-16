@@ -83,6 +83,7 @@ export class Game {
       nextId: 1,
       createdAt: Date.now(),
       savedAt: Date.now(),
+      tutorial: { active: true, introSeen: false, flags: [] },
     };
     const g = new Game(state);
     // Startfahrzeug: ein abgerockter Kleinwagen als Projekt

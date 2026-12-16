@@ -52,6 +52,7 @@ export function icon(path: string, size = 20, cls = 'ic'): SVGSVGElement {
 
 export const ICONS = {
   home: 'M3 11l9-7l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  help: 'M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.2.9-1.2 1.7v.4 M12 16.8v.2',
   market: 'M3 6h18l-2 9H6z M6 15l-1 4h14 M9 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2z M17 21a1 1 0 1 0 0-2a1 1 0 0 0 0 2z',
   car: 'M4 15l1.5-5A2 2 0 0 1 7.4 8.6h9.2a2 2 0 0 1 1.9 1.4L20 15v3h-2 M4 15v3h2 M4 15h16 M7.5 18a1.5 1.5 0 1 0 0 .1 M16.5 18a1.5 1.5 0 1 0 0 .1',
   dyno: 'M4 18h16 M4 14l4-4l3 2l5-6l4 3',

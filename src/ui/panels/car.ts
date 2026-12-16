@@ -46,8 +46,8 @@ export const carPanel: PanelDef = {
     );
 
     const actions = h('div.row.wrap', { style: 'margin:4px 0 6px' },
-      !car.diagnosed ? h('button.btn.primary', { onclick: () => g.diagnose(car.uid) }, icon(ICONS.search, 17), 'Diagnose', h('span.cost', null, `${fmtH(g.diagnosisHours())} h`)) : null,
-      h('button.btn', { disabled: !rep.total, title: rep.total > todayRep.cats.length ? `Heute passen ${todayRep.cats.length} von ${rep.total} Reparaturen in die Arbeitszeit` : undefined, onclick: () => g.repairAll(car.uid) }, icon(ICONS.wrench, 17), rep.total > todayRep.cats.length ? `Reparieren (${todayRep.cats.length}/${rep.total})` : 'Alles reparieren', todayRep.cats.length ? h('span.cost', null, `${fmtMoney(todayRep.cost)} · ${fmtH(todayRep.hours)} h`) : null),
+      !car.diagnosed ? h('button.btn.primary', { 'data-tut': 'diagnose', onclick: () => g.diagnose(car.uid) }, icon(ICONS.search, 17), 'Diagnose', h('span.cost', null, `${fmtH(g.diagnosisHours())} h`)) : null,
+      h('button.btn', { 'data-tut': 'repair', disabled: !rep.total, title: rep.total > todayRep.cats.length ? `Heute passen ${todayRep.cats.length} von ${rep.total} Reparaturen in die Arbeitszeit` : undefined, onclick: () => g.repairAll(car.uid) }, icon(ICONS.wrench, 17), rep.total > todayRep.cats.length ? `Reparieren (${todayRep.cats.length}/${rep.total})` : 'Alles reparieren', todayRep.cats.length ? h('span.cost', null, `${fmtMoney(todayRep.cost)} · ${fmtH(todayRep.hours)} h`) : null),
       h('button.btn', { onclick: () => app.view.setLift(!app.view.liftUp) }, icon(ICONS.lift, 17), app.view.liftUp ? 'Absenken' : 'Anheben'),
     );
 
@@ -75,6 +75,7 @@ export const carPanel: PanelDef = {
           h('span.muted.small', null, car.diagnosed ? 'Käufer prüfen den echten Zustand.' : 'Tipp: Erst diagnostizieren – Käufer sehen den echten Zustand.'),
           h('span.spacer'),
           h('button.btn.primary', {
+            'data-tut': 'sell',
             onclick: async () => {
               if (await app.confirm('Fahrzeug verkaufen?', `${m.brand} ${m.name} für ${fmtMoney(offer)} an den Händler verkaufen? ${profit >= 0 ? 'Gewinn' : 'Verlust'}: ${fmtMoney(Math.abs(profit))}.`, 'Verkaufen')) g.sellCar(car.uid);
             },
@@ -123,7 +124,7 @@ function partRow(app: App, car: OwnedCar, cat: Category): HTMLElement {
       canRepair ? h('button.btn.small', { title: `Reparieren: ${fmtMoney(rc)}, ${fmtH(rh)} h`, onclick: () => g.repairPart(car.uid, cat) }, icon(ICONS.wrench, 15), h('span.cost', null, fmtMoney(rc))) : null,
       cat === 'paint'
         ? h('button.btn.small', { onclick: () => app.open('paint') }, icon(ICONS.paint, 15), 'Lack')
-        : h('button.btn.small', { class: isOpen ? 'primary' : '', onclick: () => { expanded = isOpen ? null : cat; app.renderPanel(); } }, isOpen ? 'Schließen' : 'Teile')),
+        : h('button.btn.small', { 'data-tut': 'parts', class: isOpen ? 'primary' : '', onclick: () => { expanded = isOpen ? null : cat; app.renderPanel(); } }, isOpen ? 'Schließen' : 'Teile')),
   );
   if (isOpen) row.append(tierOptions(app, car, cat));
   return row;

@@ -56,4 +56,6 @@ Lackierte Teile bekommen das Material mit dem Namen `paint`. Laden per `GLTFLoad
 
 ## Steuerung
 
-Maus/Touch: Kamera drehen, zoomen, verschieben · `1–0` Bereiche · `L` Hebebühne · `F` Kamera zentrieren · `Esc` schließen.
+Maus/Touch: Kamera drehen, zoomen, verschieben · `1–0` Bereiche · `L` Hebebühne · `F` Kamera zentrieren · `H` Spielanleitung · `Esc` schließen.
+
+Beim neuen Spiel erklärt ein Begrüßungsfenster das Ziel, danach führt ein Tutorial in 9 Schritten durch die erste Runde (Texte in `src/data/tutorial.ts`). Die Spielanleitung ist jederzeit über „Anleitung“ im Menü erreichbar.

@@ -16,6 +16,7 @@ import { systemPanel } from './ui/panels/system';
 import { trackPanel } from './ui/panels/track';
 import { upgradesPanel } from './ui/panels/upgrades';
 import { showStartScreen } from './ui/startScreen';
+import { Tutorial } from './ui/tutorial';
 
 function hasWebGL(): boolean {
   try {
@@ -64,6 +65,7 @@ async function boot() {
   const app = new App(game, stage, view, settings, slot, [dashboardPanel, marketPanel, carPanel, dynoPanel, trackPanel, contractsPanel, upgradesPanel, paintPanel, photoPanel, systemPanel], () => location.reload());
   audio.setVolumes({ master: settings.master, sfx: settings.sfx, engine: settings.engine });
   app.open('dashboard');
+  new Tutorial(app);
   (window as unknown as { tg: unknown }).tg = { game, app, stage, view };
 }
 

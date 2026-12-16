@@ -79,9 +79,11 @@ export const systemPanel: PanelDef = {
       range('Motor', 'engine'),
       h('h3', null, 'Spiel'),
       toggle('Autosave', 'autosave'),
+      h('h3', null, 'Hilfe'),
+      h('div.row', null, h('button.btn', { onclick: () => app.showGuide() }, icon(ICONS.help, 17), 'Spielanleitung & Tutorial')),
       h('h3', null, 'Tastatur'),
       h('div.small.muted', { style: 'line-height:1.9;padding:0 4px' },
-        h('span.kbd', null, '1–0'), ' Bereiche · ', h('span.kbd', null, 'L'), ' Hebebühne · ', h('span.kbd', null, 'F'), ' Kamera zentrieren · ', h('span.kbd', null, 'Esc'), ' Schließen'),
+        h('span.kbd', null, '1–0'), ' Bereiche · ', h('span.kbd', null, 'L'), ' Hebebühne · ', h('span.kbd', null, 'F'), ' Kamera zentrieren · ', h('span.kbd', null, 'H'), ' Anleitung · ', h('span.kbd', null, 'Esc'), ' Schließen'),
       h('p.muted.small', { style: 'margin-top:18px;text-align:center' }, 'Tuning Garage · Fast-Shift_J Studios · Alle Fahrzeuge und Marken sind frei erfunden.'),
     );
   },

@@ -62,6 +62,6 @@ function listingCard(app: App, l: Listing, full: boolean): HTMLElement {
       h('span.muted.small', null, `Ø Zustand ${l.inspected ? '' : '≈ '}${pct(shownAvg)}`),
       h('span.spacer'),
       !l.inspected ? h('button.btn.small', { title: 'Deckt versteckte Schäden auf', onclick: () => g.inspectListing(l.id) }, icon(ICONS.search, 16), 'Gutachten', h('span.cost', null, fmtMoney(fee))) : null,
-      h('button.btn.small.primary', { disabled: full || g.state.money < l.price, onclick: () => g.buyListing(l.id) }, 'Kaufen')),
+      h('button.btn.small.primary', { 'data-tut': 'buy', disabled: full || g.state.money < l.price, onclick: () => g.buyListing(l.id) }, 'Kaufen')),
   );
 }

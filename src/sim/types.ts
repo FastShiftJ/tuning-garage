@@ -216,4 +216,15 @@ export interface GameState {
   nextId: number;
   createdAt: number;
   savedAt: number;
+  /** Fortschritt im Tutorial; fehlt bei alten Spielständen */
+  tutorial?: TutorialState;
+}
+
+export interface TutorialState {
+  /** Tutorial-Karte sichtbar */
+  active: boolean;
+  /** Begrüßung mit Spielziel wurde gezeigt */
+  introSeen: boolean;
+  /** Erledigte Schritte (Flags aus data/tutorial.ts) */
+  flags: string[];
 }

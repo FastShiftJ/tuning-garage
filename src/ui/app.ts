@@ -36,6 +36,12 @@ export class App {
   private lastMoney: number;
   private saveTimer = 0;
   private moneyEl: HTMLElement | null = null;
+  /** Wird nach jedem Öffnen eines Bereichs aufgerufen (Tutorial) */
+  readonly openHooks: ((id: PanelId) => void)[] = [];
+  /** Wird nach jedem Neuzeichnen aufgerufen (Tutorial-Hervorhebungen) */
+  readonly renderHooks: (() => void)[] = [];
+  /** Öffnet die Spielanleitung (vom Tutorial gesetzt) */
+  showGuide: () => void = () => undefined;
 
   constructor(public game: Game, public stage: Stage, public view: GarageView, public settings: Settings, public slot: number, panels: PanelDef[], public onQuit: () => void) {
     for (const p of panels) this.panels.set(p.id, p);
@@ -64,10 +70,14 @@ export class App {
     this.fpsEl = h('div.fps');
     this.root.append(this.topbarEl, this.dockEl, this.panelEl, this.carbarEl, this.toastsEl, this.fpsEl);
 
-    const order: (PanelId | 'sep')[] = ['dashboard', 'market', 'car', 'dyno', 'track', 'contracts', 'upgrades', 'paint', 'sep', 'photo', 'system'];
+    const order: (PanelId | 'sep' | 'help')[] = ['dashboard', 'market', 'car', 'dyno', 'track', 'contracts', 'upgrades', 'paint', 'sep', 'help', 'photo', 'system'];
     for (const id of order) {
       if (id === 'sep') {
         this.dockEl.append(h('div.sep'));
+        continue;
+      }
+      if (id === 'help') {
+        this.dockEl.append(h('button', { 'data-help': '1', 'aria-label': 'Anleitung', onclick: () => this.showGuide() }, icon(ICONS.help, 22), h('span.lbl', null, 'Anleitung')));
         continue;
       }
       const p = this.panels.get(id)!;
@@ -109,6 +119,7 @@ export class App {
       }
       const keys: Record<string, PanelId> = { '1': 'dashboard', '2': 'market', '3': 'car', '4': 'dyno', '5': 'track', '6': 'contracts', '7': 'upgrades', '8': 'paint', '9': 'photo', '0': 'system' };
       if (keys[e.key] && !this.busy) this.open(keys[e.key]);
+      if (e.key === '?' || e.key === 'h' || e.key === 'H') this.showGuide();
       if (e.key === 'l' || e.key === 'L') this.view.setLift(!this.view.liftUp);
       if (e.key === 'f' || e.key === 'F') this.view.focusActive();
     });
@@ -139,6 +150,7 @@ export class App {
       this.stage.setPanelShift(0, 0);
       p.enter?.(this);
       this.updateDock();
+      for (const fn of this.openHooks) fn(id);
       return;
     }
     this.panelTitle.textContent = p.title;
@@ -150,6 +162,7 @@ export class App {
     this.renderPanel(true);
     this.updateDock();
     this.updateShift();
+    for (const fn of this.openHooks) fn(id);
   }
 
   /** 3D-Ausschnitt verschieben, damit das Auto nicht hinter dem Panel verschwindet */
@@ -178,6 +191,7 @@ export class App {
     const scroll = reset ? 0 : this.panelBody.scrollTop;
     this.panelBody.replaceChildren(p.render(this));
     this.panelBody.scrollTop = scroll;
+    for (const fn of this.renderHooks) fn();
   }
 
   refresh() {
@@ -185,6 +199,7 @@ export class App {
     this.renderCarbar();
     this.updateDock();
     if (!this.busy) this.renderPanel();
+    for (const fn of this.renderHooks) fn();
   }
 
   private updateDock() {
@@ -213,7 +228,7 @@ export class App {
         h('div.chip.rep', { title: `Reputation ${s.rep}${lp.next ? ` / ${lp.next}` : ''}` }, h('span', { html: ring }), h('b', null, `Lvl ${g.level}`), h('span.sub.lvlname', null, g.levelName)),
         h('div.chip.day', { title: 'Tag und verbleibende Arbeitszeit' }, icon(ICONS.clock, 18), h('b', null, `Tag ${s.day}`),
           h('div.hours', null, h('span.sub', null, `${fmtH(g.hoursLeft)} h frei`), h('div.mini', null, h('i', { style: `width:${(g.hoursLeft / g.hoursPerDay) * 100}%` })))),
-        h('button.btn.primary.endday', { title: 'Tag beenden', onclick: () => this.endDay() }, icon(ICONS.moonDay, 18), h('span.lbl', null, 'Tag beenden')),
+        h('button.btn.primary.endday', { 'data-tut': 'endday', title: 'Tag beenden', onclick: () => this.endDay() }, icon(ICONS.moonDay, 18), h('span.lbl', null, 'Tag beenden')),
       ),
     );
     if (this.lastMoney !== s.money) {

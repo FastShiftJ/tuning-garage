@@ -79,6 +79,8 @@ export function migrate(raw: unknown): GameState {
     ...s,
     upgrades: { ...base.upgrades, ...(s.upgrades ?? {}) },
     stats: { ...base.stats, ...(s.stats ?? {}) },
+    // Ältere Spielstände: Tutorial nicht mehr aufdrängen
+    tutorial: s.tutorial ?? { active: false, introSeen: true, flags: [] },
     version: SAVE_VERSION,
   } as GameState;
   return merged;

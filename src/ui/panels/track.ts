@@ -53,7 +53,7 @@ export const trackPanel: PanelDef = {
     const skipBtn = h('button.btn.small', { style: 'display:none' }, 'Überspringen');
     let skip = false;
     skipBtn.onclick = () => (skip = true);
-    const startBtn = h('button.btn.primary', null, icon(ICONS.play, 16), 'Test starten', h('span.cost', null, `${fee ? fmtMoney(fee) + ' · ' : ''}${fmtH(hours)} h`));
+    const startBtn = h('button.btn.primary', { 'data-tut': 'track-start' }, icon(ICONS.play, 16), 'Test starten', h('span.cost', null, `${fee ? fmtMoney(fee) + ' · ' : ''}${fmtH(hours)} h`));
 
     const begin = () => {
       app.busy = true;
